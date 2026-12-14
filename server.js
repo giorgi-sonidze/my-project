@@ -1,9 +1,18 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const db = require('./db');
 
 const app = express();
 app.use(express.json());
+// EJS Configuration
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'frontend', 'views'));
+
+// Static Files
+app.use('/assets', express.static(
+    path.join(__dirname, 'frontend', 'public')
+));
 
 // ყველა სიახლის წამოღება MySQL ბაზიდან
 app.get('/api/news', async (req, res) => {
@@ -111,6 +120,40 @@ app.delete('/api/news/:id', async (req, res) => {
 
 
 const PORT = process.env.PORT || 5000;
+
+// ===================================
+// FRONTEND ROUTES
+// ===================================
+
+// მთავარი გვერდი
+app.get('/', (req, res) => {
+    res.render('index');
+});
+
+// სიახლეების სია
+app.get('/news', (req, res) => {
+    res.render('news');
+});
+
+// კონკრეტული სიახლე
+app.get('/news/:id', (req, res) => {
+    res.render('news-details');
+});
+
+// სიახლეების მართვა
+app.get('/newsroom', (req, res) => {
+    res.render('newsroom');
+});
+
+// ახალი სიახლის დამატება
+app.get('/newsroom/new', (req, res) => {
+    res.render('editor');
+});
+
+// სიახლის რედაქტირება
+app.get('/newsroom/:id/edit', (req, res) => {
+    res.render('editor');
+});
 
 app.listen(PORT, () => {
     console.log(`სერვერი გაეშვა მისამართზე: http://localhost:${PORT}`);
