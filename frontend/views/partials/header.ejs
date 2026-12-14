@@ -1,0 +1,16 @@
+<%# Locals: active (see nav-links.ejs) %>
+<a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/" aria-label="გიოს ნიუსი, მთავარი გვერდი">
+      <img src="/assets/images/logo-mark.svg" alt="" width="44" height="44">
+      <span>გიოს ნიუსი</span>
+    </a>
+    <nav class="site-header__nav" aria-label="მთავარი ნავიგაცია">
+      <%- include('nav-links', { active }) %>
+    </nav>
+  </div>
+</header>
+<noscript>
+  <p class="container noscript">სიახლეების სანახავად ბრაუზერში ჩართეთ JavaScript.</p>
+</noscript>

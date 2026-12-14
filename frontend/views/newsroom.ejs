@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <%- include('partials/head', { title: 'რედაქცია', description: 'სიახლეების დამატება, რედაქტირება და წაშლა.' }) %>
+</head>
+<body>
+  <%- include('partials/header', { active: 'newsroom' }) %>
+  <main id="main" class="container page" tabindex="-1">
+    <div class="page__head">
+      <h1 class="page-title">რედაქცია</h1>
+      <a class="button button--primary" href="/newsroom/new">სიახლის დამატება</a>
+    </div>
+    <p class="result-count" id="result-count" role="status">სიახლეები იტვირთება…</p>
+    <div id="newsroom-list" aria-busy="true">
+      <% for (let i = 0; i < 5; i += 1) { %>
+        <div class="desk-row" aria-hidden="true"><div class="skeleton skeleton--line"></div></div>
+      <% } %>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+    <h2 class="dialog__title" id="delete-title">წავშალოთ სიახლე?</h2>
+    <p id="delete-text">„<strong id="delete-name"></strong>“ სამუდამოდ წაიშლება და ვეღარ აღდგება.</p>
+    <p class="form-error" id="delete-error" role="alert" hidden></p>
+    <div class="button-row">
+      <button class="button button--danger" type="button" id="delete-confirm">წაშლა</button>
+      <button class="button" type="button" id="delete-cancel" autofocus>არ წაიშალოს</button>
+    </div>
+  </dialog>
+
+  <template id="tpl-desk-row">
+    <li class="desk-row">
+      <div class="desk-row__text">
+        <a class="desk-row__title" data-slot="title"></a>
+        <p class="meta" data-slot="meta"></p>
+      </div>
+      <div class="button-row">
+        <a class="button button--small" data-slot="edit">რედაქტირება</a>
+        <button class="button button--small button--danger-quiet" type="button" data-slot="delete">წაშლა</button>
+      </div>
+    </li>
+  </template>
+  <%- include('partials/footer', { script: 'newsroom' }) %>
+</body>
+</html>

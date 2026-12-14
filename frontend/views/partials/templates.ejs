@@ -1,0 +1,34 @@
+<%# Inert markup cloned by public/js/render.js and filled with API data. %>
+
+<template id="tpl-hero">
+  <article class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1 class="hero__title" data-slot="title"></h1>
+        <p class="hero__excerpt" data-slot="excerpt"></p>
+        <p class="meta" data-slot="meta"></p>
+        <a class="button button--on-plate" data-slot="link">წაიკითხეთ სრულად</a>
+      </div>
+    </div>
+    <div class="plate hero__plate" data-slot="plate" aria-hidden="true"></div>
+  </article>
+</template>
+
+<template id="tpl-card">
+  <article class="card">
+    <div class="plate card__plate" data-slot="plate" aria-hidden="true"></div>
+    <div class="card__text">
+      <h3 class="card__title"><a class="stretched" data-slot="link"><span data-slot="title"></span></a></h3>
+      <p class="card__excerpt" data-slot="excerpt"></p>
+      <p class="meta" data-slot="meta"></p>
+    </div>
+  </article>
+</template>
+
+<template id="tpl-state">
+  <div class="state">
+    <h2 class="state__title" data-slot="title"></h2>
+    <p data-slot="text"></p>
+    <div data-slot="action"></div>
+  </div>
+</template>

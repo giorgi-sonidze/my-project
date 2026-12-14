@@ -1,0 +1,33 @@
+<%# Serves both /newsroom/new and /newsroom/:id/edit; editor.js reads the mode from the URL. -%>
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <%- include('partials/head', { title: 'სიახლის რედაქტორი', description: 'სიახლის დამატება და რედაქტირება.' }) %>
+</head>
+<body>
+  <%- include('partials/header', { active: 'newsroom' }) %>
+  <main id="main" class="container page page--narrow" tabindex="-1">
+    <h1 class="page-title" id="editor-title">სიახლის რედაქტორი</h1>
+    <div id="editor-state"></div>
+    <form class="editor" id="editor-form" novalidate hidden>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="field">
+        <label for="title">სათაური</label>
+        <textarea class="input input--headline" id="title" name="title" rows="2" required aria-describedby="title-error"></textarea>
+        <p class="field__error" id="title-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="content">ტექსტი</label>
+        <p class="field__hint" id="content-hint">ყოველი ახალი ხაზი ცალკე აბზაცად გამოჩნდება.</p>
+        <textarea class="input input--body" id="content" name="content" rows="14" required aria-describedby="content-hint content-error"></textarea>
+        <p class="field__error" id="content-error" hidden></p>
+      </div>
+      <div class="button-row">
+        <button class="button button--primary" type="submit" id="submit"></button>
+        <a class="button" href="/newsroom">გაუქმება</a>
+      </div>
+    </form>
+  </main>
+  <%- include('partials/footer', { script: 'editor' }) %>
+</body>
+</html>

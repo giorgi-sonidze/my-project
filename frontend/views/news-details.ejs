@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <%- include('partials/head', { title: 'სიახლე', description: 'სტატია გიოს ნიუსზე.' }) %>
+</head>
+<body>
+  <%- include('partials/header', { active: '' }) %>
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <a class="back-link" href="/news">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        ყველა სიახლე
+      </a>
+    </div>
+    <div id="article-hero" aria-busy="true">
+      <p class="visually-hidden" role="status">სტატია იტვირთება…</p>
+      <div class="hero hero--loading skeleton" aria-hidden="true"></div>
+    </div>
+    <div class="container article" id="article" hidden>
+      <div class="article__body" id="article-body"></div>
+      <aside class="article__more" id="more" aria-labelledby="more-title" hidden>
+        <h2 class="section-title" id="more-title">სხვა სიახლეები</h2>
+        <div class="article__more-list" id="more-list"></div>
+      </aside>
+    </div>
+  </main>
+  <%- include('partials/footer', { script: 'details' }) %>
+</body>
+</html>

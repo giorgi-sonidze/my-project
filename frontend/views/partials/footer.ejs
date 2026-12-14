@@ -1,0 +1,16 @@
+<%# Locals: script (file name in /assets/js/pages, without extension) %>
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a class="logo logo--footer" href="/" aria-label="გიოს ნიუსი, მთავარი გვერდი">
+      <img src="/assets/images/logo-mark.svg" alt="" width="64" height="64" loading="lazy">
+      <span>გიოს ნიუსი</span>
+    </a>
+    <nav aria-label="ქვედა ნავიგაცია">
+      <%- include('nav-links', { active: '' }) %>
+    </nav>
+    <p class="site-footer__legal">© <%= new Date().getFullYear() %> გიოს ნიუსი</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<%- include('templates') %>
+<script type="module" src="/assets/js/pages/<%= script %>.js"></script>

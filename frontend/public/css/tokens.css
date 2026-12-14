@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "Noto Serif Georgian";
+  src: url("../fonts/noto-serif-georgian.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
+}
+
+@font-face {
+  font-family: "Noto Serif Georgian";
+  src: url("../fonts/noto-serif-georgian-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2059, U+205B-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Noto Sans Georgian";
+  src: url("../fonts/noto-sans-georgian.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
+}
+
+@font-face {
+  font-family: "Noto Sans Georgian";
+  src: url("../fonts/noto-sans-georgian-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2059, U+205B-206F, U+20AC, U+2122, U+2212;
+}
+
+:root {
+  /* Named after the enamels of Georgian minankari work. */
+  --cobalt: #1d3a94;
+  --cobalt-light: #6c97f2;
+  --garnet: #8c1c3c;
+  --garnet-light: #f29191;
+  --saffron: #f0b429;
+  --emerald: #0e5a4e;
+  --turquoise: #45b3a8;
+  --sky: #c3deed;
+
+  --paper: #ffffff;
+  --paper-shade: #eef2f6;
+  --ink: #12182a;
+  --ink-soft: #505a70;
+  --line: #cfd6e0;
+  --control-line: #7c879c;
+
+  --serif: "Noto Serif Georgian", Georgia, serif;
+  --sans: "Noto Sans Georgian", system-ui, sans-serif;
+
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --title-s: 1.1875rem;
+  --title-m: 1.5rem;
+  --title-l: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+  --title-xl: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --container: 82rem;
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Cover colours. Each article gets one by id and keeps it on every page. */
+[data-tone="0"] { --plate-bg: var(--cobalt); --plate-glyph: var(--cobalt-light); --plate-ink: #fff; }
+[data-tone="1"] { --plate-bg: var(--saffron); --plate-glyph: var(--garnet); --plate-ink: #2a0a14; }
+[data-tone="2"] { --plate-bg: var(--emerald); --plate-glyph: var(--saffron); --plate-ink: #fff; }
+[data-tone="3"] { --plate-bg: var(--garnet); --plate-glyph: var(--garnet-light); --plate-ink: #fff; }
+[data-tone="4"] { --plate-bg: var(--sky); --plate-glyph: var(--cobalt); --plate-ink: #0d1a44; }
+[data-tone="5"] { --plate-bg: var(--turquoise); --plate-glyph: #0b423d; --plate-ink: #04211f; }

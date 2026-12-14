@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <%- include('partials/head', { title: 'მთავარი', description: 'გიოს ნიუსი: დღის მთავარი ამბები და ბოლო სიახლეები.' }) %>
+</head>
+<body>
+  <%- include('partials/header', { active: 'home' }) %>
+  <main id="main" tabindex="-1">
+    <div id="hero" aria-busy="true">
+      <p class="visually-hidden" role="status">სიახლეები იტვირთება…</p>
+      <div class="hero hero--loading skeleton" aria-hidden="true"></div>
+    </div>
+
+    <section class="container section" id="top-stories" aria-labelledby="top-stories-title">
+      <h2 class="visually-hidden" id="top-stories-title">მთავარი ამბები</h2>
+      <div class="top-stories" data-count="3" id="top-stories-grid">
+        <%- include('partials/skeleton-cards', { count: 3 }) %>
+      </div>
+    </section>
+
+    <section class="container section latest" id="latest" aria-labelledby="latest-title" hidden>
+      <div class="latest__head">
+        <h2 class="section-title" id="latest-title">ბოლო სიახლეები</h2>
+        <a class="button" href="/news">ყველა სიახლე</a>
+      </div>
+      <div class="latest__list" id="latest-list"></div>
+    </section>
+  </main>
+  <%- include('partials/footer', { script: 'home' }) %>
+</body>
+</html>
