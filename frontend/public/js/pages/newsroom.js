@@ -1,6 +1,6 @@
 import { deleteNews, listNews } from '../api.js';
 import { metaText, toSortedArticles } from '../article.js';
-import { cloneTemplate, showLoadError, showNoNews } from '../render.js';
+import { cloneTemplate, fillPlate, showLoadError, showNoNews } from '../render.js';
 import { showToast } from '../toast.js';
 
 const list = document.getElementById('newsroom-list');
@@ -15,6 +15,8 @@ let pending = null;
 
 function createRow(article) {
   const { root, slot } = cloneTemplate('tpl-desk-row');
+  root.dataset.tone = article.tone;
+  fillPlate(slot('plate'), article);
   slot('title').textContent = article.title;
   slot('title').href = article.url;
   slot('meta').textContent = metaText(article);

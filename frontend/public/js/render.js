@@ -8,7 +8,12 @@ export function cloneTemplate(id) {
   return { root, slot };
 }
 
-function fillPlate(plate, article) {
+/**
+ * Fills a cover with the story's photo, or with its letter when there is no
+ * photo or the photo fails to load, so a broken image is never shown.
+ * @param {{ eager?: boolean }} options Eager for the first cover on screen.
+ */
+export function fillPlate(plate, article, { eager = false } = {}) {
   const glyph = document.createElement('span');
   glyph.className = 'plate__glyph';
   glyph.textContent = article.letter;
@@ -18,17 +23,25 @@ function fillPlate(plate, article) {
     const image = new Image();
     image.className = 'plate__image';
     image.alt = '';
-    image.addEventListener('error', () => image.remove());
+    image.decoding = 'async';
+    image.loading = eager ? 'eager' : 'lazy';
+    if (eager) image.fetchPriority = 'high';
+    plate.classList.add('plate--photo');
+    image.addEventListener('load', () => image.classList.add('is-loaded'));
+    image.addEventListener('error', () => {
+      image.remove();
+      plate.classList.remove('plate--photo');
+    });
     image.src = article.image;
     plate.append(image);
   }
 }
 
-function fillCommon({ root, slot }, article) {
+function fillCommon({ root, slot }, article, plateOptions) {
   root.dataset.tone = article.tone;
   slot('title').textContent = article.title;
   slot('meta').textContent = metaText(article);
-  fillPlate(slot('plate'), article);
+  fillPlate(slot('plate'), article, plateOptions);
 }
 
 function headlineSize(title) {
@@ -39,7 +52,7 @@ function headlineSize(title) {
 /** @param {{ asTeaser?: boolean }} options Teasers add the excerpt and a link. */
 export function createHero(article, { asTeaser = false } = {}) {
   const view = cloneTemplate('tpl-hero');
-  fillCommon(view, article);
+  fillCommon(view, article, { eager: true });
   view.root.dataset.size = headlineSize(article.title);
   if (asTeaser) {
     view.slot('excerpt').textContent = excerpt(article, 220);

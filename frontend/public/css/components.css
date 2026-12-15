@@ -84,7 +84,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease), transform 0.7s var(--ease);
 }
+
+.plate__image.is-loaded { opacity: 1; }
+
+/* The letter stays in the markup and returns if the photo fails to load. */
+.plate--photo .plate__glyph { visibility: hidden; }
 
 /* ---------- Hero: lead story and article header ---------- */
 
@@ -166,6 +173,7 @@
 .stretched:focus-visible::after { outline: 3px solid var(--cobalt-light); outline-offset: 4px; }
 
 .card:hover .plate__glyph { transform: translate(-50%, -50%) scale(1.12); }
+.card:hover .plate__image { transform: scale(1.04); }
 
 .card__excerpt {
   display: -webkit-box;
@@ -236,7 +244,7 @@
 .input[aria-invalid="true"] { border-color: var(--garnet); }
 textarea.input { display: block; resize: vertical; }
 
-.field label, .search label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+.field label, .field__label, .search label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
 .field__hint { margin-bottom: var(--space-1); color: var(--ink-soft); font-size: var(--text-s); }
 .field__error { margin-top: var(--space-1); color: var(--garnet); font-weight: 600; }
 
@@ -247,6 +255,124 @@ textarea.input { display: block; resize: vertical; }
   color: var(--garnet);
   font-weight: 600;
 }
+
+/* ---------- Photo field ---------- */
+
+.image-field { display: grid; gap: var(--space-2); }
+
+.field .dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 13rem;
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  border: 2px dashed var(--control-line);
+  border-radius: var(--radius);
+  background: var(--paper-shade);
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.field .dropzone[hidden] { display: none; }
+.dropzone:hover { border-color: var(--cobalt); background: #e5ebf7; }
+.dropzone:focus-within { border-color: var(--cobalt); outline: 3px solid var(--cobalt-light); }
+.dropzone__icon { margin-bottom: 0.25rem; color: var(--cobalt); transition: transform 0.2s var(--ease); }
+.dropzone__title { font-weight: 600; }
+.dropzone__link { color: var(--cobalt); text-decoration: underline; text-underline-offset: 0.18em; }
+.dropzone__hint { color: var(--ink-soft); font-size: var(--text-s); }
+.dropzone__reading { display: none; color: var(--cobalt); font-size: var(--text-s); font-weight: 600; }
+
+.image-field.is-dragging .dropzone { border-color: var(--cobalt); border-style: solid; background: #dfe7f8; }
+.image-field.is-dragging .dropzone__icon { transform: translateY(-4px); }
+.image-field.is-dragging .image-card--new { outline: 3px dashed var(--cobalt); outline-offset: 3px; }
+.image-field.is-reading .dropzone__reading { display: block; }
+.image-field.is-busy .dropzone { opacity: 0.6; cursor: progress; }
+
+/* Touch screens have nothing to drag from, so they only offer choosing. */
+@media (pointer: coarse) {
+  .dropzone__drop-text { display: none; }
+}
+
+.image-card {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.image-card[hidden] { display: none; }
+.image-card--new { border-color: var(--cobalt); background: #f4f7fd; }
+
+/* The whole photo, uncropped, over a checkerboard so transparency shows. */
+.image-card__frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: repeating-conic-gradient(#e4e9f0 0 25%, #f6f8fb 0 50%) 0 0 / 16px 16px;
+}
+
+.image-card__frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.image-card__fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: var(--space-2);
+  background: var(--paper-shade);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+.image-card.is-empty img, .image-card.is-broken img { display: none; }
+.image-card.is-empty .image-card__fallback, .image-card.is-broken .image-card__fallback { display: grid; }
+.image-card.is-replaced .image-card__frame { opacity: 0.55; filter: grayscale(1); }
+
+.image-card__caption { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; min-width: 0; }
+.image-card__name { max-width: 100%; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.image-card__details { color: var(--ink-soft); font-size: var(--text-s); }
+.image-card__details[hidden] { display: none; }
+.image-card .button-row { margin-top: 0.25rem; }
+
+.badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--paper-shade);
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+.badge--new { background: var(--cobalt); color: #fff; }
+
+.upload-progress { display: grid; gap: 0.5rem; }
+.upload-progress[hidden] { display: none; }
+
+.upload-progress progress {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper-shade);
+  appearance: none;
+}
+
+.upload-progress progress::-webkit-progress-bar { background: var(--paper-shade); }
+.upload-progress progress::-webkit-progress-value { background: var(--cobalt); transition: width 0.2s var(--ease); }
+.upload-progress progress::-moz-progress-bar { background: var(--cobalt); }
+.upload-progress__text { color: var(--ink-soft); font-size: var(--text-s); font-weight: 600; }
 
 /* ---------- Feedback ---------- */
 
@@ -299,6 +425,12 @@ textarea.input { display: block; resize: vertical; }
 .dialog .form-error { margin-top: var(--space-2); }
 .dialog .button-row { margin-top: var(--space-3); }
 
+/* A photo needs more room than a letter, so the text column narrows. */
+@media (min-width: 44.01rem) {
+  .hero:has(.plate--photo) .hero__text { width: 52%; }
+  .hero__plate.plate--photo { inset: 0 0 0 56%; }
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 44rem) {
@@ -344,6 +476,9 @@ textarea.input { display: block; resize: vertical; }
   }
 
   .hero .button { width: 100%; }
+
+  .image-card { grid-template-columns: minmax(0, 1fr); }
+  .field .dropzone { min-height: 10rem; padding: var(--space-3) var(--space-2); }
 
   .card--row { gap: var(--space-2); }
   .card--row .card__plate { flex-basis: 6rem; }

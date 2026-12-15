@@ -13,7 +13,7 @@
     <p class="result-count" id="result-count" role="status">სიახლეები იტვირთება…</p>
     <div id="newsroom-list" aria-busy="true">
       <% for (let i = 0; i < 5; i += 1) { %>
-        <div class="desk-row" aria-hidden="true"><div class="skeleton skeleton--line"></div></div>
+        <div class="desk-row" aria-hidden="true"><div class="desk-row__main"><div class="desk-row__plate skeleton"></div><div class="skeleton skeleton--line"></div></div></div>
       <% } %>
     </div>
   </main>
@@ -30,9 +30,12 @@
 
   <template id="tpl-desk-row">
     <li class="desk-row">
-      <div class="desk-row__text">
-        <a class="desk-row__title" data-slot="title"></a>
-        <p class="meta" data-slot="meta"></p>
+      <div class="desk-row__main">
+        <div class="plate desk-row__plate" data-slot="plate" aria-hidden="true"></div>
+        <div class="desk-row__text">
+          <a class="desk-row__title" data-slot="title"></a>
+          <p class="meta" data-slot="meta"></p>
+        </div>
       </div>
       <div class="button-row">
         <a class="button button--small" data-slot="edit">რედაქტირება</a>

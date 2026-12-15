@@ -16,11 +16,56 @@
         <textarea class="input input--headline" id="title" name="title" rows="2" required aria-describedby="title-error"></textarea>
         <p class="field__error" id="title-error" hidden></p>
       </div>
+      <div class="field" role="group" aria-labelledby="image-label">
+        <span class="field__label" id="image-label">მთავარი ფოტო</span>
+        <p class="field__hint" id="image-hint">არასავალდებულო. JPG, PNG, WEBP ან GIF, მაქსიმუმ 5 მბ. სიახლის ბარათებზე ფოტო კიდეებიდან ჩამოიჭრება, ამიტომ მთავარი დეტალი ცენტრში მოაქციეთ.</p>
+        <div class="image-field" id="image-field" data-state="empty">
+          <figure class="image-card image-card--current" data-part="current" hidden>
+            <div class="image-card__frame">
+              <img data-part="current-image" alt="სიახლის მიმდინარე ფოტო">
+              <p class="image-card__fallback" data-part="current-fallback"></p>
+            </div>
+            <figcaption class="image-card__caption">
+              <span class="badge">მიმდინარე ფოტო</span>
+              <span class="image-card__details" data-part="current-status"></span>
+              <span class="image-card__details" id="image-update-note" hidden></span>
+            </figcaption>
+          </figure>
+
+          <label class="dropzone" data-part="dropzone">
+            <input class="visually-hidden" type="file" id="image" name="image" data-part="input" aria-describedby="image-hint image-error">
+            <svg class="dropzone__icon" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="dropzone__title"><span class="dropzone__drop-text">ჩააგდეთ ფოტო აქ ან </span><span class="dropzone__link">აირჩიეთ ფაილი</span></span>
+            <span class="dropzone__hint">JPG, PNG, WEBP, GIF · მაქსიმუმ 5 მბ</span>
+            <span class="dropzone__reading">ფოტო მუშავდება…</span>
+          </label>
+
+          <figure class="image-card image-card--new" data-part="preview" hidden>
+            <div class="image-card__frame">
+              <img data-part="preview-image" alt="არჩეული ფოტოს გადახედვა">
+            </div>
+            <figcaption class="image-card__caption">
+              <span class="badge badge--new">ახალი ფოტო</span>
+              <strong class="image-card__name" data-part="name"></strong>
+              <span class="image-card__details" data-part="details"></span>
+              <span class="button-row">
+                <button class="button button--small" type="button" data-part="replace">სხვა ფოტოს არჩევა</button>
+                <button class="button button--small button--danger-quiet" type="button" data-part="remove">ფოტოს მოხსნა</button>
+              </span>
+            </figcaption>
+          </figure>
+          <p class="field__error" id="image-error" data-part="error" role="alert" hidden></p>
+        </div>
+      </div>
       <div class="field">
         <label for="content">ტექსტი</label>
         <p class="field__hint" id="content-hint">ყოველი ახალი ხაზი ცალკე აბზაცად გამოჩნდება.</p>
         <textarea class="input input--body" id="content" name="content" rows="14" required aria-describedby="content-hint content-error"></textarea>
         <p class="field__error" id="content-error" hidden></p>
+      </div>
+      <div class="upload-progress" id="upload-progress" hidden>
+        <progress id="upload-bar" max="100" value="0" aria-labelledby="upload-text"></progress>
+        <p class="upload-progress__text" id="upload-text" role="status"></p>
       </div>
       <div class="button-row">
         <button class="button button--primary" type="submit" id="submit"></button>

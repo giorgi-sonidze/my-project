@@ -53,6 +53,23 @@ The templates need no data from the routes. Each page reads its id from the URL 
 
 **Protect writing.** `POST`, `PUT` and `DELETE` on `/api/news` have no authentication, so anyone who can reach the server can change or delete stories. The `/newsroom` pages are equally open. Hiding the link in the frontend would not fix this; it has to be enforced on the server.
 
+## Photos
+
+The editor sends a photo the way `src/routes/news.routes.js` expects it: `multipart/form-data` with the file in the `image` field. Without a photo it sends JSON, as before. Every page shows `image_url` from the API and falls back to the letter cover when it is empty or fails to load.
+
+The browser checks type (JPG, PNG, WEBP, GIF) and size (5 MB) before uploading, using the same limits as `src/middlewares/upload.middleware.js`. If those limits change, update `ACCEPTED_TYPES` and `MAX_BYTES` in `public/js/image-field.js`.
+
+What the frontend cannot do until the server changes:
+
+| Server change | Effect |
+| --- | --- |
+| `image_url` column in the `news` table | `news.repository.js` inserts into `image_url`. Without the column every new story fails with a 500, with or without a photo. |
+| `updateNews` saves `req.file` | `PUT` accepts a file but stores only title and content, so the file is written to `uploads/` and never used. The editor therefore shows the current photo and offers no replacement. Once the server saves it, set `SERVER_REPLACES_IMAGE_ON_UPDATE` in `public/js/pages/editor.js` to `true`. |
+| Delete the file when its story is deleted or replaced | Files stay in `frontend/public/uploads/` for good. |
+| Delete the file when creation fails | A request rejected for a missing title has already saved its photo. |
+| Return `400` with a message for multer errors | A file over 5 MB currently returns `500 სერვერის შეცდომა`. The editor blocks such files first, so this only affects other clients. |
+| Ignore `frontend/public/uploads/` in git | Uploaded photos would otherwise be committed. |
+
 ## Optional API improvements
 
 The frontend works without these.
@@ -60,7 +77,6 @@ The frontend works without these.
 | Addition | Effect |
 | --- | --- |
 | `created_at` or `published_at` column in `news` | Dates appear on every story and are used for sorting. Without one, "newest" means highest `id`. |
-| `image_url` or `image` column in `news` | The image replaces the letter cover. There is no image field in the editor, because the API does not accept one. |
 | `LIMIT`/`OFFSET` on `GET /api/news` | The endpoint returns every story with its full text, which gets slow as the table grows. The frontend would need a small change to use it. |
 | A view counter | Needed for a "Popular" section, which is left out because no data supports it. |
 
