@@ -8,6 +8,8 @@ const errorHandler = require('./src/middlewares/error.middleware');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const authRoutes = require('./src/routes/auth.routes');
+
 
 app.use(express.json());
 
@@ -21,6 +23,7 @@ app.use('/assets', express.static(
 ));
 
 // Routes
+app.use('/api/auth', authRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/', pageRoutes);
 
